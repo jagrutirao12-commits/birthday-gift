@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Abhilipsha Jii 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff0f7);
+      color:#ff4f81;
+    }
+
+    section{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      padding:40px;
+      position:relative;
+      text-align:center;
+    }
+
+    h1{
+      font-size:5rem;
+      font-family:'Sacramento',cursive;
+      color:#ff2e63;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    p{
+      max-width:700px;
+      font-size:1.2rem;
+      line-height:1.8;
+      margin-top:15px;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      background:#ff5c8a;
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(255,92,138,0.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:#ff2e63;
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff6b9e;
+      animation: float 8s linear infinite;
+      opacity:0.5;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.5);
+      }
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #ff99bb;
+      }
+      to{
+        text-shadow:0 0 25px #ff2e63;
+      }
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 35px rgba(255,105,150,0.2);
+      margin-top:30px;
+      max-width:800px;
+    }
+
+    .photo{
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      border:8px solid white;
+      object-fit:cover;
+      box-shadow:0 10px 30px rgba(255,105,150,0.4);
+      margin-bottom:25px;
+    }
+
+    .surprise-box{
+      margin-top:25px;
+      background:#fff0f5;
+      padding:20px;
+      border-radius:20px;
+      display:none;
+      animation:fade 1s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .memory{
+      margin-top:20px;
+      font-size:1.1rem;
+      background:#ffe3ef;
+      padding:15px;
+      border-radius:15px;
+    }
+
+    footer{
+      padding:20px;
+      text-align:center;
+      background:#ffd6e7;
+      color:#ff2e63;
+      font-weight:600;
+    }
+
+    .stars{
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .stars span{
+      position:absolute;
+      display:block;
+      width:8px;
+      height:8px;
+      background:white;
+      border-radius:50%;
+      animation: twinkle 5s infinite;
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:0.2;}
+      50%{opacity:1;}
+    }
+
+    .cake{
+      font-size:6rem;
+      margin:20px 0;
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    .love-letter{
+      font-size:1.15rem;
+      margin-top:20px;
+      color:#ff4f81;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="kabhi-kabhi-aditi.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <div id="hearts"></div>
+
+  <!-- PAGE 1 -->
+  <section>
+    <div class="stars"></div>
+
+    <img class="photo" src="https://i.imgur.com/2DhmtJ4.png" alt="Birthday Girl">
+
+    <h1>Happy Birthday<br>Abhilipsha Jii 💖</h1>
+
+    <div class="cake">🎂</div>
+
+    <p>
+      Today is all about celebrating the most beautiful soul ✨<br>
+      Your smile lights up hearts, your kindness makes life softer,
+      and your presence makes every moment special 💕
+    </p>
+
+    <button class="btn" onclick="startCelebration()">
+      Click For Magic ✨
+    </button>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section>
+    <div class="card">
+      <h2>💌 A Little Message For You</h2>
+
+      <p class="love-letter">
+        Dear Abhilipsha Jii,<br><br>
+
+        May your life always shine brighter than the stars 🌸<br>
+        May your smile never fade and your dreams always come true ✨<br><br>
+
+        You deserve endless happiness, warm hugs, cute surprises,
+        midnight talks, pretty sunsets, and all the love in the world 💖
+      </p>
+
+      <div class="memory">
+        🌷 “Some people make the world prettier just by existing… and you are one of them.”
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section>
+    <div class="card">
+      <h2>🎁 Special Surprise</h2>
+
+      <p>
+        I hid a tiny surprise just for you 💕
+      </p>
+
+      <button class="btn" onclick="showSurprise()">
+        Open Surprise 🎀
+      </button>
+
+      <div class="surprise-box" id="surprise">
+        <h2>💖 You Are Truly Special 💖</h2>
+
+        <p>
+          If happiness had a face, it would probably look like your smile 🌸<br><br>
+
+          I hope this birthday brings you:
+          <br><br>
+          🌷 Endless laughter<br>
+          ✨ Beautiful memories<br>
+          🎂 Sweet surprises<br>
+          💕 Infinite love<br>
+          🌈 And all the happiness your heart can hold
+        </p>
+
+        <h2 style="margin-top:20px;">
+          Happy Birthday Once Again Abhilipsha Jii 💖
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section>
+    <div class="card">
+      <h2>🌸 Final Birthday Wish 🌸</h2>
+
+      <p>
+        May every day of your life feel as magical as today ✨<br><br>
+
+        Keep smiling, keep shining, and keep being the adorable,
+        lovely person you are 💖
+      </p>
+
+      <button class="btn" onclick="finalBlast()">
+        One Last Surprise 🎉
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    Made with 💖 for Abhilipsha Jii
+  </footer>
+
+  <script>
+    // Floating hearts
+    function createHearts(){
+      const hearts = document.getElementById('hearts');
+
+      setInterval(()=>{
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💖';
+
+        heart.style.left = Math.random()*100 + 'vw';
+        heart.style.fontSize = Math.random()*25 + 15 + 'px';
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+          heart.remove();
+        },8000);
+
+      },300);
+    }
+
+    createHearts();
+
+    // Confetti Start
+    function startCelebration(){
+
+      confetti({
+        particleCount:200,
+        spread:120,
+        origin:{y:0.6},
+        colors:['#ffb6c1','#ffc0cb','#ff69b4','#ffe4e1']
+      });
+
+      alert("✨ Happy Birthday Abhilipsha Jii ✨");
+    }
+
+    // Surprise
+    function showSurprise(){
+      document.getElementById('surprise').style.display='block';
+
+      confetti({
+        particleCount:300,
+        spread:180,
+        colors:['#ff69b4','#ffb6c1','#ffd1dc','#fff']
+      });
+    }
+
+    // Final blast
+    function finalBlast(){
+
+      let duration = 5 * 1000;
+      let end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount:5,
+          angle:60,
+          spread:55,
+          origin:{x:0},
+          colors:['#ff69b4','#ffc0cb','#fff0f5']
+        });
+
+        confetti({
+          particleCount:5,
+          angle:120,
+          spread:55,
+          origin:{x:1},
+          colors:['#ff69b4','#ffc0cb','#fff0f5']
+        });
+
+        if(Date.now() < end){
+          requestAnimationFrame(frame);
+        }
+      })();
+
+      alert("💖 You are amazing, Abhilipsha Jii 💖");
+    }
+
+    // stars
+    const starsContainer = document.querySelector('.stars');
+
+    for(let i=0;i<50;i++){
+      let star = document.createElement('span');
+
+      star.style.top = Math.random()*100 + '%';
+      star.style.left = Math.random()*100 + '%';
+
+      star.style.animationDuration =
+      (Math.random()*3+2)+'s';
+
+      starsContainer.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
